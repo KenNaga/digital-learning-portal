@@ -1,0 +1,51 @@
+{% extends "base.html" %}
+{% block title %}Manage Books — Admin{% endblock %}
+{% block content %}
+<div class="admin-header">
+    <div>
+        <a href="{{ url_for('admin_dashboard') }}" class="back-link">← Admin Dashboard</a>
+        <h1 style="font-size:1.7rem; color:var(--primary);">Manage Books</h1>
+    </div>
+    <a href="{{ url_for('add_book') }}" class="btn btn-accent">➕ Add New Book</a>
+</div>
+
+{% if books %}
+<table class="data-table">
+    <thead>
+        <tr>
+            <th>#</th>
+            <th>Title</th>
+            <th>Author</th>
+            <th>Category</th>
+            <th>File</th>
+            <th>Added</th>
+            <th>Actions</th>
+        </tr>
+    </thead>
+    <tbody>
+        {% for book in books %}
+        <tr>
+            <td>{{ loop.index }}</td>
+            <td><strong>{{ book.title }}</strong></td>
+            <td>{{ book.author }}</td>
+            <td><span class="book-category">{{ book.category }}</span></td>
+            <td>{{ '✅' if book.filename else '❌' }}</td>
+            <td>{{ book.created_at[:10] }}</td>
+            <td style="display:flex; gap:0.5rem;">
+                <a href="{{ url_for('edit_book', book_id=book.id) }}" class="btn btn-sm btn-outline">Edit</a>
+                <form method="POST" action="{{ url_for('delete_book', book_id=book.id) }}"
+                      onsubmit="return confirm('Delete this book?')">
+                    <button type="submit" class="btn btn-sm btn-danger">Delete</button>
+                </form>
+            </td>
+        </tr>
+        {% endfor %}
+    </tbody>
+</table>
+{% else %}
+<div class="empty-state">
+    <span class="empty-icon">📭</span>
+    <p>No books added yet. <a href="{{ url_for('add_book') }}">Add the first book</a>.</p>
+</div>
+{% endif %}
+{% endblock %}

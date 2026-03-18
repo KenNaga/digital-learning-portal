@@ -1,0 +1,44 @@
+{% extends "base.html" %}
+{% block title %}Books — Digital Learning Portal{% endblock %}
+{% block content %}
+<div class="page-header">
+    <h1>Book Catalog</h1>
+    <p>Search and browse all available books.</p>
+</div>
+
+<form method="GET" class="search-bar">
+    <input type="text" name="search" placeholder="Search by title or author..." value="{{ search }}">
+    <select name="category">
+        <option value="">All Categories</option>
+        {% for cat in categories %}
+        <option value="{{ cat.category }}" {% if selected_category == cat.category %}selected{% endif %}>
+            {{ cat.category }}
+        </option>
+        {% endfor %}
+    </select>
+    <button type="submit" class="btn btn-primary" style="width:auto;">Search</button>
+    {% if search or selected_category %}
+    <a href="{{ url_for('books') }}" class="btn btn-outline">Clear</a>
+    {% endif %}
+</form>
+
+{% if books %}
+<div class="books-grid">
+    {% for book in books %}
+    <a href="{{ url_for('book_detail', book_id=book.id) }}" class="book-card">
+        <div class="book-cover">📘</div>
+        <div class="book-info">
+            <div class="book-title">{{ book.title }}</div>
+            <div class="book-author">{{ book.author }}</div>
+            <span class="book-category">{{ book.category }}</span>
+        </div>
+    </a>
+    {% endfor %}
+</div>
+{% else %}
+<div class="empty-state">
+    <span class="empty-icon">🔍</span>
+    <p>No books found. Try a different search term.</p>
+</div>
+{% endif %}
+{% endblock %}

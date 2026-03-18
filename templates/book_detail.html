@@ -1,0 +1,31 @@
+{% extends "base.html" %}
+{% block title %}{{ book.title }} — Digital Learning Portal{% endblock %}
+{% block content %}
+<a href="{{ url_for('books') }}" class="back-link">← Back to Catalog</a>
+
+<div class="book-detail-card">
+    <div class="book-detail-cover">📘</div>
+    <div class="book-detail-info">
+        <h1>{{ book.title }}</h1>
+        <div class="book-meta">
+            By <strong>{{ book.author }}</strong> &nbsp;|&nbsp;
+            Category: <strong>{{ book.category }}</strong> &nbsp;|&nbsp;
+            Added: {{ book.created_at[:10] }}
+        </div>
+
+        {% if book.description %}
+        <p class="book-description">{{ book.description }}</p>
+        {% else %}
+        <p class="book-description" style="color:var(--text-muted);">No description available.</p>
+        {% endif %}
+
+        {% if book.filename %}
+        <a href="{{ url_for('download_book', book_id=book.id) }}" class="btn btn-accent">
+            📥 Download Book
+        </a>
+        {% else %}
+        <span style="color:var(--text-muted); font-size:0.9rem;">No file available for download.</span>
+        {% endif %}
+    </div>
+</div>
+{% endblock %}

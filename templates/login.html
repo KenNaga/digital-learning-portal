@@ -1,0 +1,41 @@
+{% extends "base.html" %}
+{% block title %}Login — Digital Learning Portal{% endblock %}
+{% block content %}
+<div class="auth-wrapper">
+    <div class="auth-card">
+        <div class="auth-logo">
+            <span class="logo-icon">📚</span>
+            <h1>Digital Learning Portal</h1>
+            <p>Sign in to access your library</p>
+        </div>
+
+        {% with messages = get_flashed_messages(with_categories=true) %}
+            {% if messages %}
+                {% for category, message in messages %}
+                <div class="flash flash-{{ category }}">{{ message }}</div>
+                {% endfor %}
+            {% endif %}
+        {% endwith %}
+
+        <form method="POST">
+            <div class="form-group">
+                <label>Email Address</label>
+                <input type="email" name="email" required placeholder="you@example.com">
+            </div>
+            <div class="form-group">
+                <label>Password</label>
+                <input type="password" name="password" required placeholder="••••••••">
+            </div>
+            <button type="submit" class="btn btn-primary">Sign In</button>
+        </form>
+
+        <div class="auth-footer">
+            Don't have an account? <a href="{{ url_for('register') }}">Register here</a>
+        </div>
+
+        <div class="auth-footer" style="margin-top:0.8rem; font-size:0.78rem; color:#aaa;">
+            Admin: admin@dlp.com / admin123
+        </div>
+    </div>
+</div>
+{% endblock %}

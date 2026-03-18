@@ -1,0 +1,49 @@
+{% extends "base.html" %}
+{% block title %}Add Book — Admin{% endblock %}
+{% block content %}
+<a href="{{ url_for('admin_books') }}" class="back-link">← Back to Books</a>
+<h1 style="font-size:1.7rem; color:var(--primary); margin-bottom:1.5rem;">Add New Book</h1>
+
+<div class="form-card">
+    <form method="POST" enctype="multipart/form-data">
+        <div class="form-row">
+            <div class="form-group">
+                <label>Book Title *</label>
+                <input type="text" name="title" required placeholder="e.g. Introduction to Algorithms">
+            </div>
+            <div class="form-group">
+                <label>Author *</label>
+                <input type="text" name="author" required placeholder="e.g. Thomas H. Cormen">
+            </div>
+        </div>
+        <div class="form-group">
+            <label>Category *</label>
+            <select name="category" required>
+                <option value="">-- Select Category --</option>
+                <option>Computer Science</option>
+                <option>Mathematics</option>
+                <option>Physics</option>
+                <option>Chemistry</option>
+                <option>Electronics</option>
+                <option>Mechanical</option>
+                <option>Civil</option>
+                <option>General</option>
+                <option>Reference</option>
+                <option>Research Paper</option>
+            </select>
+        </div>
+        <div class="form-group">
+            <label>Description</label>
+            <textarea name="description" placeholder="Brief description of the book..."></textarea>
+        </div>
+        <div class="form-group">
+            <label>Upload Book File (PDF, EPUB, DOCX) *</label>
+            <input type="file" name="book_file" accept=".pdf,.epub,.docx" required>
+        </div>
+        <div style="display:flex; gap:1rem; margin-top:1rem;">
+            <button type="submit" class="btn btn-primary" style="width:auto;">Add Book</button>
+            <a href="{{ url_for('admin_books') }}" class="btn btn-outline" style="width:auto;">Cancel</a>
+        </div>
+    </form>
+</div>
+{% endblock %}

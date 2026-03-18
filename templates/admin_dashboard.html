@@ -1,0 +1,74 @@
+{% extends "base.html" %}
+{% block title %}Admin Dashboard — Digital Learning Portal{% endblock %}
+{% block content %}
+<div class="page-header">
+    <h1>Admin Dashboard</h1>
+    <p>Manage books, users, and system activity.</p>
+</div>
+
+<div class="admin-stats">
+    <div class="stat-card">
+        <span class="stat-icon">📚</span>
+        <div>
+            <div class="stat-value">{{ total_books }}</div>
+            <div class="stat-label">Total Books</div>
+        </div>
+    </div>
+    <div class="stat-card">
+        <span class="stat-icon">👥</span>
+        <div>
+            <div class="stat-value">{{ total_users }}</div>
+            <div class="stat-label">Registered Users</div>
+        </div>
+    </div>
+    <div class="stat-card">
+        <span class="stat-icon">📥</span>
+        <div>
+            <div class="stat-value">{{ total_borrows }}</div>
+            <div class="stat-label">Downloads</div>
+        </div>
+    </div>
+</div>
+
+<div style="display:flex; gap:1rem; margin-bottom:2rem; flex-wrap:wrap;">
+    <a href="{{ url_for('admin_books') }}" class="btn btn-primary" style="width:auto;">📚 Manage Books</a>
+    <a href="{{ url_for('add_book') }}" class="btn btn-accent" style="width:auto;">➕ Add New Book</a>
+    <a href="{{ url_for('admin_users') }}" class="btn btn-outline" style="width:auto;">👥 Manage Users</a>
+</div>
+
+<div class="admin-grid">
+    <div class="admin-section">
+        <h3>Recent Books</h3>
+        {% if recent_books %}
+        {% for book in recent_books %}
+        <div style="display:flex; justify-content:space-between; align-items:center; padding:0.6rem 0; border-bottom:1px solid var(--border);">
+            <div>
+                <div style="font-weight:600; font-size:0.9rem;">{{ book.title }}</div>
+                <div style="font-size:0.8rem; color:var(--text-muted);">{{ book.author }} · {{ book.category }}</div>
+            </div>
+            <span style="font-size:0.75rem; color:var(--text-muted);">{{ book.created_at[:10] }}</span>
+        </div>
+        {% endfor %}
+        {% else %}
+        <p style="color:var(--text-muted); font-size:0.9rem;">No books yet.</p>
+        {% endif %}
+    </div>
+
+    <div class="admin-section">
+        <h3>Recent Users</h3>
+        {% if recent_users %}
+        {% for user in recent_users %}
+        <div style="display:flex; justify-content:space-between; align-items:center; padding:0.6rem 0; border-bottom:1px solid var(--border);">
+            <div>
+                <div style="font-weight:600; font-size:0.9rem;">{{ user.name }}</div>
+                <div style="font-size:0.8rem; color:var(--text-muted);">{{ user.email }}</div>
+            </div>
+            <span style="font-size:0.75rem; color:var(--text-muted);">{{ user.created_at[:10] }}</span>
+        </div>
+        {% endfor %}
+        {% else %}
+        <p style="color:var(--text-muted); font-size:0.9rem;">No users yet.</p>
+        {% endif %}
+    </div>
+</div>
+{% endblock %}
